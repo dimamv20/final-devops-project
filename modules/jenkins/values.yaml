@@ -1,0 +1,17 @@
+controller:
+  admin:
+    username: admin
+    password: admin123
+
+  serviceType: ClusterIP
+
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "256Mi"
+    limits:
+      cpu: "300m"
+      memory: "512Mi"
+
+persistence:
+  enabled: false

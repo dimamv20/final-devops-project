@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  django-app:
+    build: .
+    container_name: django-final-app
+    ports:
+      - "8000:8000"
+    environment:
+      DB_NAME: finaldb
+      DB_USER: postgres
+      DB_PASSWORD: StrongPassword123!
+      DB_HOST: postgres
+      DB_PORT: 5432
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:15
+    container_name: django-postgres
+    environment:
+      POSTGRES_DB: finaldb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: StrongPassword123!
+    ports:
+      - "5432:5432"

@@ -1,0 +1,15 @@
+repositories:
+  - name: final-project-repo
+    url:  https://github.com/dimamv20/final-devops-project
+
+applications:
+  - name: django-app
+    namespace: argocd
+    project: default
+    source:
+      repoURL:  https://github.com/dimamv20/final-devops-project
+      targetRevision: final-project
+      path: charts/django-app
+    destination:
+      server: https://kubernetes.default.svc
+      namespace: default

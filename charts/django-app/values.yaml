@@ -1,0 +1,32 @@
+replicaCount: 2
+
+image:
+  repository: AWS_ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/django-final-app
+  tag: latest
+  pullPolicy: Always
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8000
+
+env:
+  DB_NAME: finaldb
+  DB_USER: postgres
+  DB_PASSWORD: StrongPassword123!
+  DB_HOST: final-project-postgres
+  DB_PORT: "5432"
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 300m
+    memory: 256Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 4
+  targetCPUUtilizationPercentage: 70
